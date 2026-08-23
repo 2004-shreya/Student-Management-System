@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Attendance Management</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <!-- Sidebar (optional if already present in layout) -->
+
+    <div id="page-content-wrapper">
+
+        <div class="container-fluid mt-4">
+
+            <h2 class="mb-4">Attendance Management</h2>
+
+            <!-- MARK ATTENDANCE -->
+            <div class="card">
+                <div class="card-header">Mark Attendance</div>
+                <div class="card-body">
+
+                    <form th:action="@{/attendance-ui/mark}" method="post" class="row g-3">
+
+                        <div class="col-md-5">
+                            <label class="form-label">Select Student</label>
+                            <select name="studentId" class="form-select" required>
+                                <option value="">--Select--</option>
+                                <option th:each="student : ${students}"
+                                        th:value="${student.id}"
+                                        th:text="${student.firstName + ' ' + student.lastName}">
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Status</label>
+                            <select name="status" class="form-select" required>
+                                <option value="PRESENT">Present</option>
+                                <option value="ABSENT">Absent</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-3 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100">
+                                Mark Attendance
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+            <!-- VIEW ATTENDANCE -->
+            <div class="card">
+                <div class="card-header">Attendance Records</div>
+                <div class="card-body">
+
+                    <div class="table-responsive">
+                        <table class="table">
+
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Student Name</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr th:each="att : ${attendanceList}">
+                                    <td th:text="${att.id}"></td>
+                                    <td th:text="${att.student.firstName + ' ' + att.student.lastName}"></td>
+                                    <td th:text="${att.date}"></td>
+                                    <td>
+                                        <span th:text="${att.status}"
+                                              th:classappend="${att.status == 'PRESENT'} ? 'badge bg-success' : 'badge bg-danger'">
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
